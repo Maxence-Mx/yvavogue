@@ -1,0 +1,212 @@
+/* ============================================
+   FICHIER : src/components/Location/Location.css
+   ROLE : Styles de la section Localisation.
+   Mise en page deux colonnes : infos à gauche,
+   carte Google Maps à droite avec cadre doré.
+   Blocs d'information avec icônes, bouton
+   itinéraire, coins décoratifs sur la carte,
+   animations de révélation au scroll.
+   ============================================ */
+
+   .location {
+    padding: 8rem 0;
+    background: var(--noir);
+    position: relative;
+  }
+  
+  /* LIGNE DÉCORATIVE HAUT */
+  .location::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(180deg, transparent, var(--or));
+    opacity: 0.3;
+  }
+  
+  /* ===== EN-TÊTE ===== */
+  .location-header {
+    margin-bottom: 4rem;
+  }
+  
+  .location-header .section-title em {
+    font-style: italic;
+    color: var(--or);
+  }
+  
+  /* ===== LAYOUT DEUX COLONNES ===== */
+  .location-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  
+  /* ===== COLONNE INFO ===== */
+  .location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  
+  /* BLOC INFO */
+  .info-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(198, 167, 94, 0.1);
+  }
+  
+  .info-block:last-of-type {
+    border-bottom: none;
+  }
+  
+  .info-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(198, 167, 94, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  
+  .info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .info-label {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.3rem;
+  }
+  
+  .info-value {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(245, 245, 243, 0.75);
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+  }
+  
+  .info-link {
+    transition: var(--transition);
+  }
+  
+  .info-link:hover {
+    color: var(--or);
+  }
+  
+  /* BOUTON ITINÉRAIRE */
+  .location-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--noir);
+    background: var(--or);
+    padding: 1rem 2rem;
+    margin-top: 0.5rem;
+    transition: var(--transition);
+    align-self: flex-start;
+  }
+  
+  .location-btn:hover {
+    background: var(--blanc);
+    color: var(--noir);
+  }
+  
+  /* ===== COLONNE CARTE ===== */
+  .location-map {
+    position: relative;
+  }
+  
+  .map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    border: 1px solid rgba(198, 167, 94, 0.2);
+  }
+  
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    filter: grayscale(30%) contrast(1.05);
+  }
+  
+  /* COINS DÉCORATIFS */
+  .map-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--or);
+    border-style: solid;
+    z-index: 2;
+  }
+  
+  .map-corner-tl {
+    top: -8px;
+    left: -8px;
+    border-width: 1px 0 0 1px;
+  }
+  
+  .map-corner-br {
+    bottom: -8px;
+    right: -8px;
+    border-width: 0 1px 1px 0;
+  }
+  
+  /* ===== ANIMATIONS ===== */
+  .reveal-l {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .reveal-l.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .location-info.reveal-l { transition-delay: 0.2s; }
+  .location-map.reveal-l { transition-delay: 0.4s; }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .location-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  
+    .map-frame {
+      aspect-ratio: 16/9;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .location {
+      padding: 5rem 0;
+    }
+  
+    .map-frame {
+      aspect-ratio: 4/3;
+    }
+  }

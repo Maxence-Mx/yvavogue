@@ -1,0 +1,129 @@
+/* ============================================
+   FICHIER : src/components/Domains/Domains.css
+   ============================================ */
+
+   .domains { position: relative; background: var(--noir); overflow: hidden; }
+
+   /* PHOTO HEADER */
+   .domains-hero {
+     position: relative; width: 100%; height: 55vh; min-height: 380px; overflow: hidden;
+     opacity: 0; transform: scale(1.04);
+     transition: opacity 1s ease, transform 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
+   }
+   .domains-hero.in-view { opacity:1; transform:scale(1); }
+   
+   .domains-photo { width:100%; height:100%; object-fit:cover; object-position:center 40%; display:block; }
+   
+   .domains-overlay {
+     position:absolute; inset:0;
+     background: linear-gradient(180deg, rgba(11,11,12,0.5) 0%, rgba(11,11,12,0.55) 50%, rgba(11,11,12,0.2) 80%, transparent 100%);
+   }
+   
+   .domains-fade-bottom {
+     position:absolute; bottom:0; left:0; right:0; height:40%;
+     background: linear-gradient(180deg, transparent 0%, rgba(11,11,12,0.5) 50%, var(--noir) 100%);
+   }
+   
+   .domains-hero-content {
+     position:absolute; top:50%; left:50%;
+     transform:translate(-50%,-58%);
+     text-align:center; z-index:10; width:100%; padding:0 2rem;
+   }
+   
+   .dom-label {
+     font-family:var(--font-body); font-size:0.65rem; font-weight:400;
+     letter-spacing:0.38em; text-transform:uppercase; color:var(--or);
+     display:flex; align-items:center; justify-content:center; gap:0.8rem; margin-bottom:1.2rem;
+   }
+   
+   .dom-title {
+     font-family:var(--font-display); font-size:clamp(2.2rem,5.5vw,4rem);
+     font-weight:300; line-height:1.1; color:#fff;
+     text-shadow:0 2px 20px rgba(0,0,0,0.6); margin-bottom:1.5rem;
+   }
+   .dom-title em { font-style:italic; color:var(--or); }
+   
+   .dom-rule { display:flex; align-items:center; justify-content:center; gap:1rem; }
+   .dom-rule span { display:block; width:55px; height:1px; background:linear-gradient(90deg,transparent,rgba(198,167,94,0.7)); }
+   .dom-rule span:last-child { background:linear-gradient(90deg,rgba(198,167,94,0.7),transparent); }
+   .d-diamond { font-size:1rem; color:var(--or); }
+   
+   /* BODY */
+   .domains-body { padding: 4rem 0 7rem; background: var(--noir); }
+   
+   /* GRILLE */
+   .domains-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5px; }
+   
+   /* CARTE */
+   .domain-card {
+     position:relative; background:var(--gris);
+     padding:3.5rem 2.5rem; overflow:hidden;
+     cursor:default; transition:var(--transition);
+     border:1px solid rgba(198,167,94,0.06);
+   }
+   
+   .domain-overlay {
+     position:absolute; inset:0;
+     background:linear-gradient(135deg,rgba(198,167,94,0.06) 0%,transparent 60%);
+     opacity:0; transition:opacity 0.5s ease; pointer-events:none;
+   }
+   .domain-card:hover .domain-overlay { opacity:1; }
+   .domain-card:hover { border-color:rgba(198,167,94,0.25); transform:translateY(-4px); }
+   
+   .domain-number {
+     position:absolute; top:2rem; right:2rem;
+     font-family:var(--font-display); font-size:3.5rem; font-weight:300;
+     color:rgba(198,167,94,0.07); line-height:1; transition:var(--transition);
+   }
+   .domain-card:hover .domain-number { color:rgba(198,167,94,0.14); }
+   
+   .domain-icon { color:var(--or); margin-bottom:2rem; position:relative; z-index:1; transition:var(--transition); }
+   .domain-card:hover .domain-icon { transform:scale(1.1); }
+   
+   .domain-content { position:relative; z-index:1; }
+   
+   .domain-title {
+     font-family:var(--font-display); font-size:1.7rem; font-weight:400;
+     color:var(--blanc); letter-spacing:0.03em; margin-bottom:0.4rem; line-height:1.2;
+   }
+   
+   .domain-subtitle {
+     font-family:var(--font-body); font-size:0.7rem; font-weight:300;
+     letter-spacing:0.2em; text-transform:uppercase;
+     color:var(--or); margin-bottom:1.2rem; opacity:0.85;
+   }
+   
+   .domain-line {
+     width:30px; height:1px; background:var(--or); opacity:0.4;
+     margin-bottom:1.2rem; transition:width 0.4s ease;
+   }
+   .domain-card:hover .domain-line { width:60px; opacity:0.7; }
+   
+   .domain-desc {
+     font-family:var(--font-body); font-size:0.85rem; font-weight:300;
+     line-height:1.85; color:rgba(245,245,243,0.72); margin-bottom:2rem;
+   }
+   
+   .domain-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+   
+   .domain-tag {
+     font-family:var(--font-body); font-size:0.6rem; font-weight:300;
+     letter-spacing:0.15em; text-transform:uppercase;
+     color:var(--or); border:1px solid rgba(198,167,94,0.3);
+     padding:0.35rem 0.8rem; transition:var(--transition);
+   }
+   .domain-card:hover .domain-tag { border-color:rgba(198,167,94,0.6); background:rgba(198,167,94,0.05); }
+   
+   .reveal-d { opacity:0; transform:translateY(30px); transition:opacity 0.8s ease, transform 0.8s ease; }
+   .reveal-d.in-view { opacity:1; transform:translateY(0); }
+   
+   @media (max-width:900px) {
+     .domains-grid { grid-template-columns:1fr; gap:1px; }
+     .domain-card { padding:2.5rem 2rem; }
+     .domain-card:hover { transform:none; }
+     .domains-hero { height:45vh; }
+   }
+   @media (max-width:480px) {
+     .domains-hero { height:40vh; }
+     .domains-body { padding:3rem 0 5rem; }
+   }

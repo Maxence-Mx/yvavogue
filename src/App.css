@@ -1,0 +1,30 @@
+/* ============================================
+   FICHIER : src/App.css
+   ============================================ */
+
+
+   main {
+    padding-top: 90px;
+  }
+
+  
+   .app {
+    min-height: 100vh;
+    background-color: var(--noir);
+    overflow-x: hidden;
+  }
+  
+  
+  .app-content {
+    animation: siteReveal 0.8s ease forwards;
+  }
+  
+  @keyframes siteReveal {
+    from {
+      opacity: 0;
+    }
+  
+    to {
+      opacity: 1;
+    }
+  }
